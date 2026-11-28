@@ -1,50 +1,50 @@
 # Introdução
 
-Este repositório documenta testes de autenticação do **FoodExpress**, projeto originalmente desenvolvido por [Daniel Ohata](https://github.com/dr-ohata/foodexpress). A atividade da disciplina de UX/UI e Testes de Software da UniFacens foi proposta pelo **professor [Fabricio Lontero](https://github.com/Ernakh/foodexpressByOhata), com base no [repositório utilizado na tarefa](https://github.com/Ernakh/foodexpressByOhata).
+Projeto originalmente desenvolvido por [Daniel Ohata](https://github.com/dr-ohata/foodexpress). A atividade proposta pelo **professor [Fabricio Lontero](https://github.com/Ernakh/foodexpressByOhata) da disciplina de UX/UI e Testes de Software da UniFacens, com base no [repositório utilizado na tarefa](https://github.com/Ernakh/foodexpressByOhata).
 
-A atividade utiliza Supabase para autenticação por e-mail e senha, Postman Desktop para requisições HTTP e GitHub para documentação. Como complemento, foram registrados testes de interface com Selenium IDE.
+A atividade faz uso do Supabase para realizar a autenticação por e-mail e senha, do Postman Desktop para executar requisições HTTP e do GitHub para armazenar a documentação. Também foram incluídos testes de interface utilizando o Selenium IDE.
 
-Foram realizados quatro testes HTTP no Postman, com dois resultados de sucesso e dois de falha, de forma proposital, além de cinco cenários de interface no Selenium IDE.
+Ao todo, foram executados quatro testes HTTP no Postman, sendo dois bem-sucedidos e dois com falhas intencionais. Além disso, foram elaborados cinco cenários de teste de interface no Selenium IDE.
 
-# Objetivo da Atividade
+# Objetivo
 
-Aplicar testes de caixa cinza em uma API de autenticação, utilizando conhecimento parcial de sua estrutura: endpoint, headers, corpo JSON e respostas HTTP.
+Realizar testes de caixa cinza em uma API de autenticação, considerando o conhecimento de parte de sua estrutura, como endpoints, headers, corpo das requisições em JSON e respostas HTTP.
 
-Os objetivos são configurar o Supabase, criar usuários de teste, configurar requisições no Postman, validar status HTTP e respostas JSON, verificar o retorno de token e registrar os resultados obtidos.
+A atividade tem como finalidade configurar o Supabase, cadastrar usuários para os testes, preparar e executar requisições no Postman, conferir os códigos de status HTTP e os retornos em JSON, verificar a geração dos tokens de autenticação e documentar os resultados alcançados.
 
-# Configuração do Supabase
+# Configuração para o Supabase
 
-Foi criado um projeto chamado **FoodExpress** no Supabase. O painel apresenta o projeto, e o provedor Email aparece habilitado na configuração de autenticação. Também foram criados usuários para os testes.
+Foi desenvolvido um projeto denominado FoodExpress no Supabase. Na plataforma, é possível visualizar o projeto criado e confirmar que o provedor de autenticação por e-mail está ativado. Além disso, foram cadastradas contas de usuários que serão utilizadas durante os testes.
 
-A configuração permite verificar se credenciais válidas geram uma sessão e se entradas inválidas têm o acesso negado. A URL do projeto e a chave da API são utilizadas para conectar o Postman ao serviço de autenticação.
+Essa configuração possibilita avaliar o comportamento da API diante de diferentes situações, verificando se dados de acesso corretos permitem iniciar uma sessão e se credenciais incorretas são rejeitadas. Para estabelecer a comunicação entre o Postman e o serviço de autenticação, são utilizadas a URL do projeto e a chave da API.
 
-As imagens apresentam o projeto, o painel, a autenticação por e-mail, os usuários e as informações de conexão com a API.
+As capturas de tela mostram as principais etapas da configuração, incluindo a criação do projeto, o painel de gerenciamento, as opções de autenticação por e-mail, os usuários cadastrados e os dados necessários para a conexão com a API.
 
 ## Evidências
 
-![Projeto criado](prints/supabase/01-projeto-criado.png)
+![Projeto criado](prints/supabase/01-projeto_criado.png)
 
-**Projeto criado:** apresenta o FoodExpress na lista de projetos do Supabase, conforme a etapa de criação do ambiente, com a identificação da organização associada ao projeto.
+Criação do projeto: mostra o FoodExpress na relação de projetos do Supabase, evidenciando que o ambiente foi configurado corretamente e identificando a organização à qual ele está vinculado.
 
-![Painel do Supabase](prints/supabase/02-painel-do-supabase.png)
+![Painel do Supabase](prints/supabase/02-painel_supabase.png)
 
-**Painel do Supabase:** mostra a visão geral do projeto FoodExpress e as informações do ambiente utilizado para os testes de autenticação.
+Painel de gerenciamento do Supabase: apresenta a tela inicial do projeto FoodExpress, com uma visão geral do ambiente configurado e dos recursos disponíveis para a realização dos testes de autenticação.
 
-![Autenticação por e-mail habilitada](prints/supabase/03-autenticacao-por-email-habilitada.png)
+![Autenticação por e-mail habilitada](prints/supabase/03-autenticacao_por_email_habilitada.png)
 
-**Autenticação habilitada:** apresenta as configurações de autenticação e o provedor Email habilitado para o acesso por e-mail e senha.
+Configuração da autenticação: exibe as opções de autenticação do projeto e confirma que o provedor Email está ativado, permitindo o acesso por meio de e-mail e senha.
 
-![Usuários criados](prints/supabase/04-usuarios-criados.png)
+![Usuários criados](prints/supabase/04-usuarios_criados.png)
 
-**Usuários de teste:** mostra os usuários cadastrados em Authentication → Users, utilizados como referência para os cenários de login.
+Cadastro de usuários para teste: apresenta as contas registradas na seção Authentication → Users, que servem de base para executar e validar os diferentes cenários de autenticação.
 
-![URL e credenciais da API](prints/supabase/05-url-e-credenciais-da-api.png)
+![URL e credenciais da API](prints/supabase/05-credenciais_api_e_url.png)
 
-**Credenciais da API:** apresenta a tela de conexão do projeto, onde são obtidas a URL e a chave utilizadas na configuração do acesso à API.
+Dados de conexão com a API: exibe a área de configuração do projeto, na qual estão disponíveis a URL e a chave de acesso necessárias para estabelecer a comunicação entre o Postman e a API do Supabase.
 
 # Configuração do Postman
 
-As evidências mostram o workspace de João Guilherme, uma coleção com a requisição de autenticação e o Environment **FoodExpress**. O ambiente concentra os valores reutilizados nas requisições.
+As evidências apresentam o workspace de Rafaela Marins, a coleção criada com a requisição de autenticação e o ambiente FoodExpress. Nele, ficam armazenadas as variáveis utilizadas em diferentes requisições, facilitando a reutilização das informações e a configuração dos testes no Postman.
 
 | Variável | Finalidade |
 |---|---|
@@ -54,23 +54,23 @@ As evidências mostram o workspace de João Guilherme, uma coleção com a requi
 | `senha` | Senha do usuário; nome utilizado no ambiente registrado |
 | `access_token` | Token de acesso associado ao login |
 
-A variável `senha` do Environment é utilizada como valor do campo `password` no corpo JSON da requisição.
+A variável `senha`, configurada no Environment, é aproveitada para preencher automaticamente o campo `password` no corpo JSON da requisição.
 
-O Postman é utilizado para enviar a requisição e inspecionar status HTTP, resposta JSON e resultados das validações.
+Por meio do Postman, são enviadas as solicitações à API, permitindo analisar os códigos de status HTTP, o conteúdo das respostas em JSON e os resultados das verificações realizadas.
 
 ## Evidências
 
-![Workspace criado](prints/postman/01-workspace-criado.png)
+![Workspace criado](prints/postman/01-workspace_criado.png)
 
-**Workspace criado:** identifica o workspace de João Guilherme no Postman e o ambiente FoodExpress, atendendo ao registro da área de trabalho dos testes.
+Configuração do workspace: apresenta o espaço de trabalho de Rafaela Marins no Postman, juntamente com o ambiente FoodExpress, demonstrando a organização do local utilizado para desenvolver e executar os testes.
 
-![Organização da coleção e do Environment](prints/postman/02-organizacao-da-colecao-e-environment.png)
+![Organização da coleção e do Environment](prints/postman/02-estrutura_colecao_e_enviroment.png)
 
-**Organização do Postman:** mostra a coleção, a requisição HTTP e o Environment FoodExpress na barra lateral, reunindo os recursos utilizados na atividade.
+Estrutura do Postman: exibe a coleção de testes, a requisição HTTP configurada e o Environment FoodExpress no painel lateral, mostrando como os elementos da atividade foram organizados na plataforma.
 
-![Environment e variáveis configuradas](prints/postman/03-environment-e-variaveis-configuradas.png)
+![Environment e variáveis configuradas](prints/postman/03-environment_e_variaveis.png)
 
-**Environment e variáveis:** apresenta `base_url`, `api_key`, `email`, `senha` e `access_token`, utilizadas para centralizar os dados das requisições de autenticação.
+Environment e variáveis: apresenta `base_url`, `api_key`, `email`, `senha` e `access_token`, utilizadas para centralizar os dados das requisições de autenticação.
 
 # Configuração das Requisições
 
@@ -80,7 +80,7 @@ A autenticação utiliza o método `POST` no endpoint:
 {{base_url}}/auth/v1/token?grant_type=password
 ```
 
-A finalidade é enviar e-mail e senha ao Supabase e obter uma sessão quando as credenciais forem aceitas.
+O objetivo é enviar e-mail e senha ao Supabase e obter uma sessão quando as credenciais forem aceitas.
 
 ## Headers
 
@@ -89,8 +89,7 @@ A finalidade é enviar e-mail e senha ao Supabase e obter uma sessão quando as 
 | `apikey` | `{{api_key}}` |
 | `Content-Type` | `application/json` |
 
-O header `apikey` informa a chave da API, enquanto `Content-Type` identifica o formato JSON do corpo enviado.
-
+O cabeçalho `apikey` contém a chave de acesso à API, enquanto o `Content-Type` especifica que os dados enviados no corpo da requisição estão no formato JSON.
 ## Body JSON
 
 O corpo registrado utiliza as variáveis do Environment:
@@ -102,27 +101,27 @@ O corpo registrado utiliza as variáveis do Environment:
 }
 ```
 
-O Postman substitui `{{email}}` e `{{senha}}` pelos valores configurados no Environment antes do envio.
+O Postman troca `{{email}}` e `{{senha}}` pelos valores configurados no Environment antes do envio.
 
 ## Evidências
 
-![Método POST e endpoint configurado](prints/postman/04-metodo-post-e-endpoint-configurado.png)
+![Método POST e endpoint configurado](prints/postman/04-metodo_post_e_endpoint.png)
 
-**Endpoint configurado:** mostra o método `POST` e o endereço `{{base_url}}/auth/v1/token?grant_type=password`, utilizados para solicitar a autenticação por senha.
+Configuração do endpoint: apresenta a requisição utilizando o método `POST` e a URL `{{base_url}}/auth/v1/token?grant_type=password`, responsável por enviar as credenciais do usuário e solicitar a autenticação por e-mail e senha.
 
-![Headers da requisição](prints/postman/05-headers-da-requisicao.png)
+![Headers da requisição](prints/postman/05-headers_da_requisicao.png)
 
-**Headers:** apresenta `apikey` com a variável `{{api_key}}` e `Content-Type: application/json`, identificando a chave da API e o formato dos dados enviados.
+Configuração do header: exibe o campo `apikey`, preenchido com a variável `{{api_key}}`, e o `Content-Type` definido como `application/json`, indicando a chave utilizada para acessar a API e o formato dos dados transmitidos na requisição.
 
-![Body JSON com e-mail e senha](prints/postman/06-body-json-email-e-senha.png)
+![Body JSON com e-mail e senha](prints/postman/06-body_json.png)
 
-**Body JSON:** mostra os campos `email` e `password`, preenchidos com as variáveis `{{email}}` e `{{senha}}` do Environment.
+Body JSON: mostra os campos `email` e `password`, preenchidos com as variáveis `{{email}}` e `{{senha}}` do Environment.
 
 # Execução dos Testes
 
-No Postman, foram realizados quatro testes HTTP: dois com resultado 200 e dois com falha, propositalmente. Os prints registram a resposta JSON, o status HTTP, o retorno de `access_token` e os resultados das validações.
+No Postman, foram executados quatro testes de requisições HTTP, sendo dois com respostas bem-sucedidas (status 200) e outros dois com falhas provocadas intencionalmente. As capturas de tela apresentam os retornos em JSON, os códigos de status HTTP, a geração do `access_token` e os resultados das validações realizadas.
 
-No Selenium IDE, foram executadas cinco requisições de teste sobre a interface de login:
+Já no Selenium IDE, foram desenvolvidos cinco cenários de teste voltados à interface de login, com o objetivo de verificar seu funcionamento em diferentes situações:
 
 | Cenário | Entrada utilizada | Resultado esperado | Resultado obtido | Status |
 |---|---|---|---|---|
@@ -132,53 +131,53 @@ No Selenium IDE, foram executadas cinco requisições de teste sobre a interface
 | Credenciais inválidas — Requisição 4 | E-mail incorreto e senha incorreta | Mensagem de erro de autenticação | Alerta `Erro no login: Invalid login credentials` validado | Sucesso |
 | Campos vazios — Requisição 5 | E-mail e senha vazios | Verificar o envio do formulário sem credenciais | Execução com campos vazios e clique no botão de login concluída | Sucesso na execução |
 
-As entradas registradas na planilha são `user.email@gmail.com`, `wrong.email@gmail.com`, `user.password` e `wrong.password`. Na Requisição 5, os dois campos foram deixados vazios.
+As entradas registradas na planilha são `user.email@gmail.com`, `wrong.email@gmail.com`, `user.password` e `wrong.password`. Na Requisição 5, ambos os campos foram deixados vazios.
 
 ## Evidências do Postman
 
-![Login válido com status HTTP 200](prints/postman/07-login-valido-status-http-200.png)
+![Login válido com status HTTP 200](prints/postman/07-verificacao_status.png)
 
-**Status HTTP:** destaca o retorno `200 OK` da requisição de login válido, utilizado na verificação do sucesso da autenticação.
+Verificação do status HTTP: evidencia o código 200 OK retornado após uma tentativa de login com credenciais válidas, confirmando que a autenticação foi realizada com sucesso.
 
-![Access token retornado](prints/postman/08-access-token-retornado.png)
+![Access token retornado](prints/postman/08-access_token.png)
 
-**Access token:** destaca o campo `access_token` na resposta JSON, evidenciando o token retornado após a autenticação válida.
+Access token: evidencia o campo `access_token` presente na resposta em JSON, demonstrando a geração do token após a validação bem-sucedida das credenciais do usuário.
 
-![Resposta JSON do login válido](prints/postman/09-resposta-json-do-login-valido.png)
+![Resposta JSON do login válido](prints/postman/09-dados_resposta_json_do_login.png)
 
-**Resposta JSON:** apresenta os dados retornados no login válido, incluindo informações da sessão e do usuário, junto ao status `200 OK`.
+Dados da resposta JSON: exibe as informações recebidas após uma tentativa de login bem-sucedida, contendo os dados do usuário e da sessão de autenticação, acompanhados do código `200 OK`. 
 
-![Validações de status 200 e access token](prints/postman/10-validacoes-de-status-200-e-access-token.png)
+![Validações de status 200 e access token](prints/postman/10-validacoes_de_status_aprovado.png)
 
-**Validações aprovadas:** mostra os dois testes que verificam o status 200 e a presença de `access_token`, ambos com resultado aprovado no Postman.
+Validações aprovadas: mostra os dois testes que verificam o status 200 e a presença de `access_token`, ambos com resultado aprovado no Postman.
 
-![Falhas nas validações de erro com resposta 200](prints/postman/11-falhas-nas-validacoes-de-erro-com-resposta-200.png)
+![Falhas nas validações de erro com resposta 200](prints/postman/11-falhas_nas_validacoes_de_erro.png)
 
-**Falhas propositais:** apresenta as duas validações de erro reprovadas sobre uma resposta 200, registrando o comportamento dos testes quando o retorno difere do resultado esperado pela asserção.
+Falhas propositais: apresenta duas asserções reprovadas durante a execução dos testes, pois esperavam receber o status 400 e uma mensagem de erro, mas a resposta obtida foi 200 OK.
 
-Os resultados de falha nas validações foram produzidos propositalmente. O print mostra verificações que esperavam status 400 e mensagem de erro sendo executadas sobre uma resposta 200, permitindo observar o comportamento das asserções quando o retorno é diferente do esperado.
+Esses resultados foram provocados de forma proposital para demonstrar como o Postman sinaliza falhas quando os valores recebidos pela requisição não correspondem às condições definidas nas validações.
 
 ## Evidências complementares do Selenium
 
-![Login válido na interface](prints/selenium/01-login-valido.png)
+![Login válido na interface](prints/selenium/01-login_valido.png)
 
-**Requisição 1 — login válido:** utiliza e-mail e senha corretos e verifica o alerta `Login realizado com sucesso!`. O log registra a conclusão da execução com sucesso.
+Requisição 1 — login válido: utiliza credenciais corretas para acessar o sistema e verifica se a mensagem `Login realizado com sucesso!` é exibida na interface. O registro da execução confirma que o cenário foi concluído com êxito.
 
-![Senha incorreta na interface](prints/selenium/02-senha-incorreta.png)
+![Senha incorreta na interface](prints/selenium/02-senha_incorreta.png)
 
-**Requisição 2 — senha incorreta:** utiliza e-mail correto e senha incorreta e valida o alerta `Erro no login: Invalid login credentials`, correspondente ao cenário de erro de autenticação.
+Requisição 2 — senha incorreta: Utiliza um endereço de e-mail válido acompanhado de uma senha incorreta para realizar a tentativa de acesso. Em seguida, verifica se a interface apresenta o alerta `Erro no login: Invalid login credentials`, confirmando o tratamento de uma tentativa de autenticação malsucedida.
 
-![E-mail incorreto na interface](prints/selenium/03-email-incorreto.png)
+![E-mail incorreto na interface](prints/selenium/03-email_incorreto.png)
 
-**Requisição 3 — e-mail incorreto:** utiliza e-mail incorreto e senha de teste e valida o alerta `Erro no login: Invalid login credentials`, registrando a rejeição das credenciais informadas.
+Requisição 3 — e-mail incorreto: Utiliza um endereço de e-mail inválido junto a uma senha de teste para tentar realizar o login. O teste verifica se a mensagem `Erro no login: Invalid login credentials` é exibida na tela, demonstrando que o sistema rejeita os dados de acesso informados.
 
-![Credenciais inválidas na interface](prints/selenium/04-credenciais-invalidas.png)
+![Credenciais inválidas na interface](prints/selenium/04-credenciais_invalidas.png)
 
-**Requisição 4 — credenciais inválidas:** utiliza e-mail e senha incorretos e verifica o alerta `Erro no login: Invalid login credentials`. O log apresenta a execução concluída com sucesso.
+Requisição 4 — credenciais inválidas: realiza uma tentativa de login utilizando um e-mail e uma senha inválidos, verificando se o sistema exibe a mensagem `Erro no login: Invalid login credentials`. O registro de execução indica que o teste foi concluído com sucesso, pois o comportamento apresentado corresponde ao resultado esperado.
 
-![Execução com campos vazios](prints/selenium/05-campos-vazios.png)
+![Execução com campos vazios](prints/selenium/05-campos_vazios.png)
 
-**Requisição 5 — campos vazios:** registra a abertura da tela de login e o clique no botão sem preencher e-mail e senha, documentando a execução do cenário de entrada vazia.
+Requisição 5 — campos vazios: registra a abertura da tela de login e o clique no botão sem preencher e-mail e senha, documentando a execução do cenário de entrada vazia.
 
 # Registro dos Testes
 
@@ -186,7 +185,7 @@ Os cinco cenários foram registrados na [planilha de testes](planilha/Planilha%2
 
 ![Planilha preenchida com os cinco testes](prints/planilha/01-planilha-preenchida-registro-dos-cinco-testes.png)
 
-**Registro dos testes:** apresenta a planilha preenchida com os cinco cenários, seus IDs, entradas, resultados esperados e obtidos, status e observações, conforme a etapa de documentação dos testes.
+Registro dos testes: apresenta a planilha preenchida com os cinco cenários, seus IDs, entradas, resultados esperados e obtidos, status e observações, conforme a etapa de documentação dos testes.
 
 Como exemplo, o registro de senha incorreta utiliza e-mail correto e senha incorreta; o print do Selenium mostra uma asserção do alerta `Invalid login credentials` aprovada.
 
@@ -194,19 +193,23 @@ A planilha marca os cinco registros como `Sucesso` e utiliza mensagens como `Req
 
 A documentação permite consultar as entradas utilizadas, comparar os resultados esperados e obtidos e relacionar cada cenário ao seu print de execução.
 
-# Resultados Obtidos
+# Resultados
 
-O Supabase foi configurado com autenticação por e-mail e usuários de teste. No Postman, foram organizados o workspace, o Environment e a requisição de autenticação.
+O ambiente de autenticação foi configurado no Supabase, com acesso por e-mail e senha e cadastro de usuários destinados à realização dos testes. No Postman, foram preparados o workspace, o Environment e a requisição responsável por realizar o login.
 
-O login válido retornou status `200 OK`, dados da sessão em JSON e `access_token`. Os quatro testes HTTP incluíram dois resultados 200 e dois de falha proposital, registrando tanto as verificações aprovadas quanto as reprovadas.
+Na tentativa de autenticação com dados válidos, a API retornou o status 200 OK, acompanhado das informações da sessão em JSON e do access_token. Ao todo, foram realizados quatro testes HTTP, sendo dois com respostas de sucesso e dois com falhas intencionais, permitindo analisar tanto as validações aprovadas quanto aquelas que apresentaram resultados diferentes do esperado.
 
-No Selenium, a Requisição 1 validou o alerta de login realizado com sucesso. As Requisições 2, 3 e 4 validaram o alerta de credenciais inválidas. A Requisição 5 foi executada com e-mail e senha vazios. As cinco execuções foram registradas na planilha e possuem prints próprios.
+No Selenium IDE, foram executados cinco cenários de teste na interface de login. A Requisição 1 verificou a exibição do alerta de autenticação bem-sucedida. As Requisições 2, 3 e 4 avaliaram o tratamento de credenciais inválidas, enquanto a Requisição 5 verificou o comportamento do sistema quando os campos de e-mail e senha são deixados vazios.
+
+Por fim, todas as cinco execuções do Selenium foram documentadas em uma planilha, acompanhadas de suas respectivas capturas de tela, permitindo consultar os resultados e as evidências de cada cenário.
 
 # Conclusão
 
-A atividade permitiu acompanhar a autenticação do FoodExpress por meio de requisições HTTP no Postman e testes de interface no Selenium IDE.
+A realização da atividade possibilitou analisar o funcionamento da autenticação do FoodExpress por meio de requisições HTTP no Postman e testes da interface utilizando o Selenium IDE.
 
-O Supabase retornou uma sessão com token no login válido, e os cenários de credenciais incorretas no Selenium apresentaram a mensagem de erro esperada. Os resultados de falha produzidos propositalmente no Postman permitiram observar como as validações sinalizam diferenças entre o retorno recebido e o esperado.
+Durante os testes, foi possível confirmar que o Supabase retorna os dados da sessão e o token de acesso quando o login é realizado com credenciais válidas. Já nos cenários executados no Selenium com informações incorretas, a aplicação apresentou a mensagem de erro esperada. As falhas intencionais configuradas no Postman também ajudaram a compreender como as validações identificam situações em que a resposta recebida não corresponde ao resultado definido como esperado.
 
-O registro em planilha e os prints organizados por ferramenta documentam as configurações, as entradas e as execuções realizadas. Os testes de caixa cinza permitem relacionar o conhecimento do endpoint, dos headers e do corpo JSON ao comportamento da autenticação, auxiliando na análise das respostas da API.
+Além disso, a organização dos resultados em planilha e das capturas de tela permitiu documentar as configurações, os dados utilizados e as execuções de cada ferramenta.
+
+Dessa forma, os testes de caixa cinza contribuíram para relacionar o conhecimento sobre os endpoints, os headers e a estrutura do corpo JSON ao comportamento da autenticação, facilitando a compreensão das respostas da API e a identificação de possíveis inconsistências.
 
